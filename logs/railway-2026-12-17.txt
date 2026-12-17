@@ -1,0 +1,43 @@
+Moss-lantern | Railway production cron job
+Schedule: 0 0 * * * (UTC)
+Run started: 2026-12-17 10:32:18 UTC
+Status: EXITED
+Duration: 4m 3s
+
+Application log excerpt (UTC timestamps and messages)
+Source: railway logs -s Moss-lantern --since 2026-12-17T10:32:18Z --until 2026-12-17T10:36:23Z --json
+
+2026-12-17T10:32:21.637342507Z  INFO {"completed_at": "2026-12-17T10:32:21.454336+00:00", "fetched": 31, "added": 0, "updated": 0, "skipped": 31}
+2026-12-17T10:32:23.269593426Z  INFO Indexing 122 chunks from 31 articles, skipping 0 unchanged articles
+2026-12-17T10:33:03.275866898Z  INFO Indexed article 57946980891027 (5 chunks)
+2026-12-17T10:33:03.275872878Z  INFO Indexed article 58353855836307 (3 chunks)
+2026-12-17T10:33:03.275876668Z  INFO Indexed article 57730354923923 (3 chunks)
+2026-12-17T10:33:03.275882268Z  INFO Indexed article 58092679349907 (5 chunks)
+2026-12-17T10:33:12.360453812Z  INFO Indexed article 57645638683411 (8 chunks)
+2026-12-17T10:33:17.825041965Z  INFO Indexed article 56987330525587 (3 chunks)
+2026-12-17T10:33:17.982455241Z  INFO Indexed article 57688527779219 (3 chunks)
+2026-12-17T10:33:23.920121363Z  INFO Indexed article 56498363329683 (3 chunks)
+2026-12-17T10:33:26.494094689Z  INFO Indexed article 56493703696659 (4 chunks)
+2026-12-17T10:33:28.089451446Z  INFO Indexed article 56498391179667 (3 chunks)
+2026-12-17T10:33:32.904554264Z  INFO Indexed article 55906396437523 (2 chunks)
+2026-12-17T10:33:52.731846756Z  INFO Indexed article 55895814798739 (6 chunks)
+2026-12-17T10:33:52.731852136Z  INFO Indexed article 55709616003219 (4 chunks)
+2026-12-17T10:33:56.723568260Z  INFO Indexed article 55719322614803 (5 chunks)
+2026-12-17T10:33:59.087925808Z  INFO Indexed article 55640830295187 (4 chunks)
+2026-12-17T10:34:28.832720627Z  INFO Indexed article 55450681344915 (5 chunks)
+2026-12-17T10:34:28.832725527Z  INFO Indexed article 55669121864979 (4 chunks)
+2026-12-17T10:34:48.815293036Z  INFO Indexed article 54095075680275 (4 chunks)
+2026-12-17T10:34:48.815297996Z  INFO Indexed article 55416185869331 (3 chunks)
+2026-12-17T10:34:48.815302286Z  INFO Indexed article 55416186918163 (2 chunks)
+2026-12-17T10:34:50.310720265Z  INFO Indexed article 53952018650515 (5 chunks)
+2026-12-17T10:34:54.346067500Z  INFO Indexed article 55447693635731 (10 chunks)
+2026-12-17T10:34:59.489400217Z  INFO Indexed article 53216900345875 (2 chunks)
+2026-12-17T10:35:02.052895117Z  INFO Indexed article 53293393593491 (2 chunks)
+2026-12-17T10:35:11.660262598Z  INFO Indexed article 53028011485715 (3 chunks)
+2026-12-17T10:35:15.654786332Z  INFO Indexed article 53095698149011 (2 chunks)
+2026-12-17T10:35:20.056886547Z  INFO Indexed article 53497007807251 (5 chunks)
+2026-12-17T10:35:40.061903707Z  INFO Indexed article 360051014713 (3 chunks)
+2026-12-17T10:36:00.067392461Z  INFO Indexed article 52412502456083 (3 chunks)
+2026-12-17T10:36:00.067396560Z  INFO Indexed article 52523606879251 (3 chunks)
+2026-12-17T10:36:05.873826745Z  INFO Indexed article 52350277262483 (5 chunks)
+2026-12-17T10:36:05.873831915Z  INFO Upload {"completed_at": "2026-12-17T10:36:05.872441+00:00", "added": 31, "updated": 0, "skipped": 0, "failed": 0, "chunks_indexed": 122, "parts_failed": 0, "files_succeeded": 31, "total_active_articles": 31, "cleanup_pending": 0, "total_active_chunks": 122}
