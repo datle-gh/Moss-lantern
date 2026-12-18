@@ -21,18 +21,28 @@ STRATEGY = {
     }
 
 
-def connect():
-    """Create an OpenAI client, preferring environment variables over the root .env."""
-    for logger in ("httpx", "httpx2", "openai"):
-        logging.getLogger(logger).setLevel(logging.WARNING)
+def get_api_key():
+    """Prefer runtime keys over .env and OPENAI_API_KEY over the API_KEY alias."""
     config = dotenv_values(
         Path(__file__).resolve().parents[1] / ".env", 
         interpolate=False, 
         encoding="utf-8-sig"
     )
-    key = os.getenv("OPENAI_API_KEY") or config.get("OPENAI_API_KEY")
+    for source in (os.environ, config):
+        for name in ("OPENAI_API_KEY", "API_KEY"):
+            key = (source.get(name) or "").strip()
+            if key:
+                return key
+    return None
+
+
+def connect():
+    """Create an OpenAI client for the upload job."""
+    for logger in ("httpx", "httpx2", "openai"):
+        logging.getLogger(logger).setLevel(logging.WARNING)
+    key = get_api_key()
     if not key:
-        raise ValueError("Set OPENAI_API_KEY in .env or the environment")
+        raise ValueError("Set OPENAI_API_KEY or API_KEY in .env or the environment")
     return OpenAI(api_key=key, timeout=60, max_retries=2)
 
 
@@ -179,6 +189,8 @@ def sync_uploads(client, folder, article_id=None):
         if len(record["file_ids"]) < record["expected"]:
             counts["failed"] += 1
     save(path, state)
+
+
     # Retire old versions only after the replacement has finished indexing.
     for file_id in list(state["retire"]):
         try:
@@ -190,6 +202,7 @@ def sync_uploads(client, folder, article_id=None):
             continue
         state["retire"].remove(file_id)
         save(path, state)
+
 
     report = {
               "completed_at": datetime.now(timezone.utc).isoformat(), **counts,

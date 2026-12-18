@@ -1,6 +1,6 @@
 # Moss Lantern
 
-Moss Lantern syncs OptiSigns help articles from Zendesk to OptiBot’s OpenAI vector store.
+Moss Lantern syncs help articles from Zendesk to OptiBot’s OpenAI vector store.
 
 ## Local setup · Python 3.12 and PowerShell
 
@@ -11,16 +11,15 @@ $py = ".\.venv\Scripts\python.exe"
 & $py -m pipeline.main --limit 30
 ```
 
-To include the YouTube guide and upload the articles, set `OPENAI_API_KEY` in `.env` and append `--article 360051014713 --upload` to the last command.
+Set `OPENAI_API_KEY` or `API_KEY` in `.env`. Docker includes guides and uploads automatically with a key.
 
-## Chunking strategy
+Build with `docker build -t moss-lantern .` and run `docker run --rm --env-file .env -v moss-data:/app/data moss-lantern`.
 
-The [uploader](pipeline/uploader.py) splits Markdown at **3,800 UTF-8 bytes** or less, preferring paragraph breaks, then line breaks and spaces. Each chunk repeats the title and URL so OptiBot can cite any passage.
+## Chunking strategy and daily sync
 
-The uploader sends each chunk as a separate file and sets a **4,096-token cap** with **zero overlap** in OpenAI to avoid extra splits and duplicate text.
+The [uploader](pipeline/uploader.py) splits Markdown into files of up to **3,800 UTF-8 bytes**, preferring paragraph, line and word breaks. Each file repeats the title and URL for citations. A **4,096-token cap** with **zero overlap** avoids extra splits and duplicate text.
 
-**[Railway job log](logs/railway-2026-12-17.txt)** · 31 articles · 122 indexed chunks · 0 failures  
-The [Docker job](Dockerfile) runs daily at 00:00 UTC, using SHA-256 hashes in `/app/data` to skip unchanged articles.
+**[Daily job logs](logs/)** · The [Railway job](Dockerfile) checks SHA-256 hashes at 00:00 UTC. At 00:37 UTC, [GitHub Actions](.github/workflows/railway-logs.yml) uses the `RAILWAY_TOKEN` secret to archive a dated summary.
 
 ## “How do I add a YouTube video?”
 

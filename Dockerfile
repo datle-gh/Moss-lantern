@@ -17,4 +17,5 @@ COPY pipeline/*.py ./pipeline/
 
 USER scraper
 
-ENTRYPOINT ["python", "-m", "pipeline.main"]
+ENTRYPOINT ["python", "-m", "pipeline.main", "--auto-upload"]
+CMD ["--limit", "30", "--article", "360051014713"]

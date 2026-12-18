@@ -74,7 +74,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit", type=int, help="Fetch this many recent articles in addition to --article")
     parser.add_argument("--article", action="append", default=[], help="Article ID or URL (repeatable)")
-    parser.add_argument("--upload", action="store_true", help="Sync all locally tracked documents to OpenAI")
+    parser.add_argument("--auto-upload", action="store_true", help="Upload when an API key is configured")
+    parser.add_argument(
+        "--upload", action=argparse.BooleanOptionalAction,
+        help="Force or disable OpenAI upload, overriding --auto-upload",
+    )
     parser.add_argument("--locale", default="en-us")
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
 
@@ -96,6 +100,12 @@ def main():
         return 1
 
     logging.info(json.dumps(report))
+    if args.auto_upload and args.upload is None:
+        from .uploader import get_api_key
+        args.upload = bool(get_api_key())
+        if not args.upload:
+            logging.info("No OpenAI API key configured. Skipping upload.")
+
     if args.upload:
         from .uploader import run_upload
         return run_upload(args.data_dir)

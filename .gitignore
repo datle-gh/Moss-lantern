@@ -2,6 +2,5 @@
 __pycache__/
 data/
 .env
-.env.*
-!.env.example
+!.env.sample
 .pytest_cache/
