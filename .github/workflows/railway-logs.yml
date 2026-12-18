@@ -1,0 +1,43 @@
+name: Archive Railway daily logs
+
+on:
+  schedule:
+    - cron: "37 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: railway-log-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Railway CLI
+        run: npm install --global @railway/cli@5.90.2
+      - name: Export daily counters
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: |
+          if [ -z "$RAILWAY_TOKEN" ]; then
+            echo "::error::Set the RAILWAY_TOKEN Actions secret for production."
+            exit 1
+          fi
+          python3 .github/scripts/railway_logs.py
+      - name: Commit new reports
+        run: |
+          git add -- logs/railway-????-??-??.txt
+          if git diff --cached --quiet; then
+            echo "No new reports."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "docs: archive Railway daily reports [skip ci]"
+          git push origin HEAD:main
