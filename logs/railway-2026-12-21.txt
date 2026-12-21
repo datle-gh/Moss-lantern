@@ -1,0 +1,12 @@
+Moss-lantern | Railway production cron job
+Started: 2026-12-21T00:02:07.622000+00:00
+Finished: 2026-12-21T00:02:15.874000+00:00
+Status: CRASHED
+
+Scrape
+  fetched: 31
+  added: 0
+  updated: 0
+  skipped: 31
+Upload
+  No summary available.
